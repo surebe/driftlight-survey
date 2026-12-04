@@ -13,19 +13,19 @@ const FUEL_BAR_MAX = 150;
 const START = { x: 0.19, y: 0.70 };
 
 const SITES = [
-  { id: 'krios',     name: 'Krios',          kind: 'ice world',     x: 0.09, y: 0.18, view: 'crop',
+  { id: 'krios',     name: 'Krios',          kind: 'ice world',     x: 0.18, y: 0.336, view: 'crop',
     find: 'The Sunken Vault — an ark of ten thousand seeds, frozen mid-sprout.', samples: 2 },
-  { id: 'verdance',  name: 'Verdance',       kind: 'jungle moon',    x: 0.39, y: 0.17, view: 'crop',
+  { id: 'verdance',  name: 'Verdance',       kind: 'jungle moon',    x: 0.686, y: 0.421, view: 'crop',
     find: 'Lantern Moths — moths with lantern wings, pollinating flowers that bloom at night.', samples: 2 },
-  { id: 'aurelion',  name: 'Aurelion',       kind: 'ringed giant',   x: 0.79, y: 0.21, view: 'crop',
+  { id: 'aurelion',  name: 'Aurelion',       kind: 'ringed giant',   x: 0.83, y: 0.213, view: 'crop',
     find: 'The Shepherd Moonlet — a baby moon herding the rings, unrecorded on any chart.', samples: 2 },
-  { id: 'thalassa',  name: 'Thalassa',       kind: 'ocean world',    x: 0.48, y: 0.47, view: 'ocean',
+  { id: 'thalassa',  name: 'Thalassa',       kind: 'ocean world',    x: 0.46, y: 0.554, view: 'ocean',
     find: 'Choir Crystals — a crystal choir that hums in chords when the tide turns.', samples: 3 },
-  { id: 'waystation', name: 'Waystation K-7', kind: 'outpost',       x: 0.70, y: 0.48, view: 'crop', trade: true,
+  { id: 'waystation', name: 'Waystation K-7', kind: 'outpost',       x: 0.858, y: 0.554, view: 'crop', trade: true,
     arrival: 'Waystation K-7 — the keeper drone waves us in with a signal lamp.' },
-  { id: 'pyroth',    name: 'Pyroth',         kind: 'volcanic world', x: 0.83, y: 0.76, view: 'approach',
+  { id: 'pyroth',    name: 'Pyroth',         kind: 'volcanic world', x: 0.693, y: 0.709, view: 'approach',
     find: 'Obsidian Bloom — a flower of black glass, opening once a century above the lava.', samples: 3 },
-  { id: 'sarenne',   name: 'Sarenne Gate',   kind: 'desert world',   x: 0.33, y: 0.79, view: 'gate', gate: true,
+  { id: 'sarenne',   name: 'Sarenne Gate',   kind: 'desert world',   x: 0.315, y: 0.759, view: 'gate', gate: true,
     find: 'The Sarenne Gate — the gate wakes, spells out a star map older than the sector, and opens.', samples: 4 },
 ];
 const GATE_LOCKED_TEXT = 'The gate is dark — its symbols answer only to a completed survey.';
@@ -520,31 +520,31 @@ function applyPhoto(name) {
   const find = id => siteById(id).find;
   if (name === 'map') {
     G.charted = new Set(['thalassa', 'waystation', 'aurelion']);
-    G.at = 'thalassa'; G.px = 0.48; G.py = 0.47;
-    G.fuel = 64; G.samples = 7;
+    G.at = 'aurelion'; G.px = 0.830; G.py = 0.213;
+    G.fuel = 98; G.samples = 5;
     G.log = [find('thalassa'), WAYSTATION_ARRIVAL, find('aurelion')];
     G.mode = 'map';
   } else if (name === 'ocean') {
     G.charted = new Set(['thalassa']);
-    G.at = 'thalassa'; G.px = 0.48; G.py = 0.47;
-    G.fuel = 83; G.samples = 3;
+    G.at = 'thalassa'; G.px = 0.460; G.py = 0.554;
+    G.fuel = 86; G.samples = 3;
     G.log = [find('thalassa')];
     G.mode = 'site';
     $('banner-tag').textContent = 'FIND · +3 SAMPLES';
     $('banner-text').textContent = find('thalassa');
     show(banner);
   } else if (name === 'approach') {
-    G.charted = new Set(['thalassa', 'waystation', 'aurelion']);
-    G.at = 'waystation'; G.px = 0.70; G.py = 0.48;
-    G.fuel = 58; G.samples = 7;
-    G.log = [find('thalassa'), WAYSTATION_ARRIVAL, find('aurelion')];
+    G.charted = new Set(['thalassa', 'waystation', 'aurelion', 'verdance', 'krios']);
+    G.at = 'krios'; G.px = 0.180; G.py = 0.336;
+    G.fuel = 64; G.samples = 7;
+    G.log = [find('thalassa'), WAYSTATION_ARRIVAL, find('aurelion'), find('verdance'), find('krios')];
     G.mode = 'approach';
-    travelcard.textContent = 'EN ROUTE — PYROTH · fuel cost 21';
+    travelcard.textContent = 'EN ROUTE — PYROTH · fuel cost 29';
     show(travelcard);
   } else if (name === 'gate') {
     G.charted = new Set(SITES.map(s => s.id));
-    G.at = 'sarenne'; G.px = 0.33; G.py = 0.79;
-    G.fuel = 8; G.samples = 14;
+    G.at = 'sarenne'; G.px = 0.315; G.py = 0.759;
+    G.fuel = 18; G.samples = 14;
     G.log = [find('thalassa'), WAYSTATION_ARRIVAL, find('aurelion'), find('verdance'), find('krios'), find('pyroth'), find('sarenne')];
     G.mode = 'site';
     $('banner-tag').textContent = 'FIND · +4 SAMPLES';
