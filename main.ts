@@ -1,3 +1,7 @@
+// Driftlight Survey — a hand-painted space exploration game.
+// The player charts seven sites in Sector Meridian, and the Sarenne Gate opens only for a completed survey.
+const EXPEDITION_NAME = "Driftlight Survey";
+const SECTOR_NAME = "Sector Meridian";
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
