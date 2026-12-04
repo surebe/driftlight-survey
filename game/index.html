@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driftlight Survey</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1200" height="800" aria-label="Driftlight Survey: chart seven sites in an uncharted star sector before your fuel runs out"></canvas>
+
+  <div id="topbar">
+    <span id="brand">DRIFTLIGHT SURVEY</span>
+    <span class="stat" id="fuelstat">FUEL
+      <span id="fuelbar"><span id="fuelfill"></span></span>
+      <b id="fuelnum">100</b>
+    </span>
+    <span class="stat">SAMPLES <b id="samplesnum">0</b></span>
+    <span class="stat">SITES CHARTED <b id="chartednum">0/7</b></span>
+    <span class="stat" id="placestat"></span>
+  </div>
+
+  <div id="log" class="log-map">
+    <h2>EXPEDITION LOG</h2>
+    <ul id="loglist"></ul>
+  </div>
+
+  <div id="infocard" hidden>
+    <h3 id="info-name"></h3>
+    <p id="info-line"></p>
+    <p id="info-note"></p>
+    <button id="travelbtn" type="button">TRAVEL</button>
+  </div>
+
+  <div id="sitebar" hidden>
+    <h3 id="site-name"></h3>
+    <p id="site-line"></p>
+    <div id="tradebox" hidden>
+      <button id="tradebtn" type="button">Refuel +45 fuel for 2 samples</button>
+      <p id="trade-note"></p>
+    </div>
+    <button id="scanbtn" type="button">SCAN (S)</button>
+    <button id="returnbtn" type="button">RETURN TO MAP (M)</button>
+  </div>
+
+  <div id="banner" hidden>
+    <p id="banner-tag">FIND</p>
+    <p id="banner-text"></p>
+  </div>
+
+  <div id="travelcard" hidden>EN ROUTE</div>
+
+  <div id="ribbon" hidden>SECTOR CHARTED — all 7 sites surveyed</div>
+
+  <div id="overlay" hidden>
+    <div id="overlay-box">
+      <h1 id="overlay-title"></h1>
+      <p id="overlay-text"></p>
+      <button id="overlay-btn" type="button">PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <div id="title">
+    <div id="title-box">
+      <h1>DRIFTLIGHT SURVEY</h1>
+      <p>An uncharted sector, seven sites, one tank of fuel.<br>
+      Fly the survey ship, land, scan, and bring home what you find.</p>
+      <p class="hint">Click a site to plot a course · S scans · M returns to the map</p>
+      <p class="begin">— click to begin —</p>
+    </div>
+  </div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script src="./game.js"></script>
+</body>
+</html>

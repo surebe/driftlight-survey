@@ -1,0 +1,231 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #070b1d;
+  min-height: 100%;
+}
+body {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #f3e9d2;
+}
+#stage {
+  position: relative;
+  width: 1200px;
+  height: 800px;
+  flex: none;
+  overflow: hidden;
+  background: #0a1030;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
+}
+#game { position: absolute; inset: 0; width: 1200px; height: 800px; display: block; }
+
+/* ---------- top bar ---------- */
+#topbar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 0 16px;
+  background: rgba(8, 13, 34, 0.88);
+  border-bottom: 2px solid rgba(232, 179, 75, 0.55);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  z-index: 5;
+}
+#brand {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: bold;
+  color: #e8b34b;
+  letter-spacing: 0.14em;
+}
+.stat b { color: #ffd97a; font-size: 17px; margin-left: 4px; }
+#fuelbar {
+  display: inline-block;
+  width: 130px; height: 12px;
+  margin: 0 6px 0 8px;
+  vertical-align: middle;
+  background: #1c2547;
+  border: 1px solid rgba(243, 233, 210, 0.5);
+  border-radius: 6px;
+  overflow: hidden;
+}
+#fuelfill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #d98a2b, #ffd97a);
+}
+#fuelfill.low { background: linear-gradient(90deg, #b03a2e, #e86a4b); }
+#placestat { margin-left: auto; color: #9fd8cc; font-style: italic; letter-spacing: 0.02em; }
+
+/* ---------- expedition log ---------- */
+#log {
+  position: absolute;
+  z-index: 4;
+  background: rgba(8, 13, 34, 0.84);
+  border: 1px solid rgba(232, 179, 75, 0.45);
+  border-radius: 8px;
+  padding: 10px 14px;
+  overflow-y: auto;
+}
+#log h2 {
+  margin: 0 0 6px 0;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: #e8b34b;
+  font-family: Georgia, "Times New Roman", serif;
+}
+#log ul { margin: 0; padding: 0; list-style: none; }
+#log li {
+  font-size: 13.5px;
+  line-height: 1.45;
+  padding: 4px 0;
+  border-top: 1px dashed rgba(243, 233, 210, 0.22);
+}
+#log li:first-child { border-top: none; }
+#log li.empty { color: rgba(243, 233, 210, 0.6); font-style: italic; }
+#log.log-map { top: 58px; right: 12px; width: 302px; max-height: 430px; }
+#log.log-scene { left: 12px; right: 12px; bottom: 12px; height: 104px; }
+
+/* ---------- map info card ---------- */
+#infocard {
+  position: absolute;
+  left: 12px; bottom: 12px;
+  width: 330px;
+  z-index: 6;
+  background: rgba(8, 13, 34, 0.9);
+  border: 1px solid rgba(232, 179, 75, 0.6);
+  border-radius: 8px;
+  padding: 12px 16px 14px;
+}
+#infocard h3, #sitebar h3 {
+  margin: 0 0 4px 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 21px;
+  color: #ffd97a;
+}
+#infocard p, #sitebar p { margin: 3px 0; font-size: 14.5px; line-height: 1.4; }
+#info-note, #site-line { color: #9fd8cc; }
+
+button {
+  font: inherit;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  color: #141a33;
+  background: linear-gradient(180deg, #ffd97a, #e8b34b);
+  border: 1px solid #8a6420;
+  border-radius: 6px;
+  padding: 8px 18px;
+  margin-top: 8px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { filter: brightness(1.08); }
+button:disabled { opacity: 0.45; cursor: default; }
+
+/* ---------- site bar ---------- */
+#sitebar {
+  position: absolute;
+  left: 12px; bottom: 128px;
+  width: 356px;
+  z-index: 6;
+  background: rgba(8, 13, 34, 0.9);
+  border: 1px solid rgba(232, 179, 75, 0.6);
+  border-radius: 8px;
+  padding: 12px 16px 14px;
+}
+#sitebar button { margin-right: 8px; }
+#tradebox { margin: 6px 0 2px; }
+#trade-note { color: rgba(243, 233, 210, 0.75); font-size: 13px; }
+
+/* ---------- find banner ---------- */
+#banner {
+  position: absolute;
+  top: 64px; left: 50%;
+  transform: translateX(-50%);
+  width: 620px;
+  z-index: 7;
+  text-align: center;
+  background: rgba(8, 13, 34, 0.92);
+  border: 2px solid #e8b34b;
+  border-radius: 10px;
+  padding: 12px 22px 14px;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.55);
+}
+#banner-tag {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: #57d9c5;
+}
+#banner-text {
+  margin: 5px 0 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  line-height: 1.35;
+  color: #fdf6df;
+}
+
+/* ---------- travel card + ribbon ---------- */
+#travelcard {
+  position: absolute;
+  top: 64px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 7;
+  background: rgba(8, 13, 34, 0.9);
+  border: 1px solid #57d9c5;
+  border-radius: 8px;
+  padding: 10px 22px;
+  font-size: 17px;
+  letter-spacing: 0.12em;
+  color: #c9f2e9;
+}
+#ribbon {
+  position: absolute;
+  top: 52px; left: 0; right: 0;
+  z-index: 7;
+  text-align: center;
+  padding: 8px 0;
+  background: linear-gradient(90deg, rgba(138, 100, 32, 0), rgba(232, 179, 75, 0.92) 18%, rgba(232, 179, 75, 0.92) 82%, rgba(138, 100, 32, 0));
+  color: #141a33;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: bold;
+  font-size: 19px;
+  letter-spacing: 0.14em;
+}
+
+/* ---------- overlays ---------- */
+#title, #overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 8, 22, 0.45);
+}
+#title-box, #overlay-box {
+  text-align: center;
+  background: rgba(8, 13, 34, 0.92);
+  border: 2px solid #e8b34b;
+  border-radius: 12px;
+  padding: 34px 52px;
+  max-width: 640px;
+}
+#title-box h1, #overlay-box h1 {
+  margin: 0 0 12px 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 42px;
+  letter-spacing: 0.12em;
+  color: #ffd97a;
+}
+#title-box p, #overlay-box p { font-size: 17px; line-height: 1.55; margin: 8px 0; }
+#title-box .hint { color: #9fd8cc; font-size: 14.5px; }
+#title-box .begin { color: #e8b34b; letter-spacing: 0.2em; margin-top: 18px; }
+
+/* Read aloud, never shown: the status line screen readers announce. */
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
