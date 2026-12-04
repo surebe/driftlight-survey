@@ -72,7 +72,9 @@ body {
   border: 1px solid rgba(232, 179, 75, 0.45);
   border-radius: 8px;
   padding: 10px 14px;
-  overflow-y: auto;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 #log h2 {
   margin: 0 0 6px 0;
@@ -81,7 +83,7 @@ body {
   color: #e8b34b;
   font-family: Georgia, "Times New Roman", serif;
 }
-#log ul { margin: 0; padding: 0; list-style: none; }
+#log ul { margin: 0; padding: 0; list-style: none; overflow-y: auto; }
 #log li {
   font-size: 13.5px;
   line-height: 1.45;
@@ -92,6 +94,7 @@ body {
 #log li.empty { color: rgba(243, 233, 210, 0.6); font-style: italic; }
 #log.log-map { bottom: 12px; right: 12px; width: 452px; max-height: 148px; }
 #log.log-scene { left: 12px; right: 12px; bottom: 12px; height: 104px; }
+#log.log-scene h2 { text-align: right; }
 
 /* ---------- map info card ---------- */
 #infocard {

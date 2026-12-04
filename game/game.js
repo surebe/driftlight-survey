@@ -80,7 +80,7 @@ function show(el) { el.hidden = false; }
 function syncAll() {
   syncHUD();
   syncPanels();
-  logBox.scrollTop = logBox.scrollHeight;   // after the panel class (height) is final
+  logList.scrollTop = logList.scrollHeight;   // after the panel class (height) is final
 }
 function syncHUD() {
   $('fuelnum').textContent = String(G.fuel);
@@ -105,7 +105,7 @@ function syncHUD() {
     li.textContent = entry;
     logList.appendChild(li);
   }
-  logBox.scrollTop = logBox.scrollHeight;
+  logList.scrollTop = logList.scrollHeight;
 }
 function addLog(text) {
   G.log.push(text);
