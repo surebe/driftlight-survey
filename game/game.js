@@ -77,7 +77,11 @@ const titleBox = $('title'), statusLine = $('status');
 function hide(el) { el.hidden = true; }
 function show(el) { el.hidden = false; }
 
-function syncAll() { syncHUD(); syncPanels(); }
+function syncAll() {
+  syncHUD();
+  syncPanels();
+  logBox.scrollTop = logBox.scrollHeight;   // after the panel class (height) is final
+}
 function syncHUD() {
   $('fuelnum').textContent = String(G.fuel);
   const fill = $('fuelfill');

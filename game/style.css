@@ -1,3 +1,4 @@
+[hidden] { display: none !important; }
 html, body {
   margin: 0;
   padding: 0;
@@ -89,7 +90,7 @@ body {
 }
 #log li:first-child { border-top: none; }
 #log li.empty { color: rgba(243, 233, 210, 0.6); font-style: italic; }
-#log.log-map { top: 58px; right: 12px; width: 302px; max-height: 430px; }
+#log.log-map { bottom: 12px; right: 12px; width: 452px; max-height: 148px; }
 #log.log-scene { left: 12px; right: 12px; bottom: 12px; height: 104px; }
 
 /* ---------- map info card ---------- */
