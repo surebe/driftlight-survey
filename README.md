@@ -36,8 +36,9 @@ Sarenne Gate stays dark until the rest of the sector is charted.
 - `game/` — the game itself: `index.html`, `style.css`, `game.js`, and four painted
   scenes under `game/assets/` (star chart, ocean landing, volcanic approach, the Gate).
 - `screenshots/` — renders of the game (the first by name is the cover). The game has
-  canonical screenshot states at `?photo=map`, `?photo=ocean`, `?photo=approach`,
-  `?photo=gate`.
+  canonical screenshot states at `?photo=map`, `?photo=waystation`, `?photo=chart`,
+  `?photo=gate` — one continuous run: the plotted course to Pyroth, the keeper's
+  refuel decision, the expedition chart one flight from done, and the opened Gate.
 
 ## License
 
